@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Intelligence System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>AI Career Intelligence System</h1>
+
+        <p>
+            Intelligent Resume Matching and
+            Skill Gap Analysis
+        </p>
+    </header>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <label for="resume">Upload Resume</label>
+
+        <input type="file"
+               id="resume"
+               name="resume"
+               accept=".pdf,.docx,.txt"
+               required>
+
+        <label for="job_description">
+            Job Description
+        </label>
+
+        <textarea
+            id="job_description"
+            name="job_description"
+            rows="8"
+            placeholder="Paste the job description here..."
+            required></textarea>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if result %}
+
+    <section class="results">
+
+        <h2>AI Matching Results</h2>
+
+        <div class="score-grid">
+
+            <div class="score-card">
+                <h3>TF-IDF Similarity</h3>
+                <p>{{ result.tfidf_similarity }}%</p>
+            </div>
+
+            <div class="score-card">
+                <h3>Semantic Similarity</h3>
+                <p>{{ result.semantic_similarity }}%</p>
+            </div>
+
+            <div class="score-card">
+                <h3>Skill Coverage</h3>
+                <p>{{ result.skill_coverage }}%</p>
+            </div>
+
+        </div>
+
+        <h3>Matched Skills</h3>
+
+        <div class="skills">
+            {% for skill in result.matched_skills %}
+                <span class="matched">{{ skill }}</span>
+            {% else %}
+                <p>No matching skills detected.</p>
+            {% endfor %}
+        </div>
+
+        <h3>Missing Skills</h3>
+
+        <div class="skills">
+            {% for skill in result.missing_skills %}
+                <span class="missing">{{ skill }}</span>
+            {% else %}
+                <p>No missing skills detected.</p>
+            {% endfor %}
+        </div>
+
+        <h3>Additional Skills</h3>
+
+        <div class="skills">
+            {% for skill in result.additional_skills %}
+                <span class="additional">{{ skill }}</span>
+            {% else %}
+                <p>No additional skills detected.</p>
+            {% endfor %}
+        </div>
+
+        <h3>Matching Explanation</h3>
+
+        <p class="explanation">
+            {{ result.explanation }}
+        </p>
+
+        <p class="disclaimer">
+            Similarity scores measure textual similarity,
+            not hiring probability or candidate suitability.
+        </p>
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+<footer class="project-footer">
+    <p>
+        Developed by <strong>Hiten Kumar</strong>
+    </p>
+    <p>
+        Student ID: <strong>24107922</strong>
+    </p>
+    <p>
+        MSc Data Science | Arden University Berlin
+    </p>
+    <p>
+        AI Career Intelligence System © 2026
+    </p>
+</footer>
+
+</body>
+</html>
