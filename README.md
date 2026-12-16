@@ -12,7 +12,6 @@ Project Repository: [ARDEN-UNIVERSITY-FINAL-PROJECT](https://github.com/HitenKum
 
 
 
-
 **1. Project Overview**
 
 The **AI Career Intelligence System** is an intelligent, web-based application designed to analyze resumes, evaluate their relevance to job descriptions, identify technical skill gaps, and provide explainable insights into candidate–job compatibility.
